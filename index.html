@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderVerse | Next-Gen Travel Discovery</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- BRANDING & CSS VARIABLES --- */
+        :root {
+            --primary: #2563EB;
+            --primary-light: #38BDF8;
+            --primary-dark: #1d4ed8;
+            --bg-light: #F8FBFF;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.75);
+            --radius-sm: 14px;
+            --radius-md: 24px;
+            --radius-lg: 32px;
+            --radius-full: 9999px;
+            --shadow-premium: 0 30px 60px rgba(15, 23, 42, 0.08);
+            --shadow-glow: 0 15px 30px rgba(37, 99, 235, 0.2);
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- GLOBAL BASICS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        li { list-style: none; }
+
+        .container {
+            width: 100%;
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+        }
+        .section { padding: 9rem 0; position: relative; }
+        
+        /* --- MODERN CREATIVE HEADERS --- */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem auto;
+        }
+        .section-tag {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(56, 189, 248, 0.1));
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            padding: 0.6rem 1.5rem;
+            border-radius: var(--radius-full);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+        .section-title span {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-style: italic;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- PREMIUM BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.25rem;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: var(--transition);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #1141b5);
+            color: var(--white);
+            box-shadow: var(--shadow-glow);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .btn-primary:hover::before { opacity: 1; }
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.35);
+        }
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px solid rgba(37, 99, 235, 0.15);
+            color: var(--text-dark);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: var(--white);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-premium);
+        }
+
+        /* --- STICKY PREMIUM NAVBAR & SIGNATURE LOGO --- */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(37, 99, 235, 0.05);
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 5.5rem;
+        }
+        
+        /* The Luxury Custom Logo Wrapper */
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .logo-icon-box {
+            position: relative;
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+        }
+        .logo-icon-box::after {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            border: 2px solid var(--primary-light);
+            border-radius: 16px;
+            top: 4px; left: 4px;
+            z-index: -1;
+            transition: var(--transition);
+        }
+        .logo-wrap:hover .logo-icon-box::after {
+            transform: translate(-4px, -4px) rotate(45deg);
+        }
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: var(--text-dark);
+        }
+        .logo-text span {
+            color: var(--primary);
+        }
+        .logo-tagline {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            display: block;
+            margin-top: -2px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--primary); }
+        .nav-link::before {
+            content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2.5px;
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            transition: var(--transition);
+            transform: translateX(-50%);
+            border-radius: var(--radius-full);
+        }
+        .nav-link:hover::before { width: 100%; }
+
+        /* --- EXTRAORDINARY HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.15) 0%, transparent 45%),
+                        radial-gradient(circle at 10% 90%, rgba(37, 99, 235, 0.08) 0%, transparent 45%),
+                        var(--white);
+            padding-top: 5.5rem;
+            position: relative;
+        }
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: var(--white);
+            border-radius: var(--radius-full);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 1px solid rgba(37, 99, 235, 0.08);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+        .hero-badge i { color: var(--primary-light); animation: pulse 2s infinite; }
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.05em;
+            margin-bottom: 2rem;
+        }
+        .hero-title em {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-style: italic;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 580px;
+        }
+        
+        /* Interactive Dual-Image Composition Layer */
+        .hero-media-wrapper {
+            position: relative;
+            height: 580px;
+        }
+        .hero-blob {
+            position: absolute;
+            width: 450px; height: 450px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(56, 189, 248, 0.15));
+            border-radius: 50%;
+            top: 10%; right: 0;
+            filter: blur(20px);
+            animation: float-slow 8s ease-in-out infinite alternate;
+        }
+        .hero-card-main {
+            position: absolute;
+            width: 340px; height: 460px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            box-shadow: var(--shadow-premium);
+            z-index: 2;
+            top: 0; left: 10%;
+            border: 6px solid var(--white);
+            transform: rotate(-4deg);
+            transition: var(--transition);
+        }
+        .hero-card-sub {
+            position: absolute;
+            width: 260px; height: 340px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            box-shadow: var(--shadow-premium);
+            z-index: 3;
+            bottom: 0; right: 5%;
+            border: 6px solid var(--white);
+            transform: rotate(6deg);
+            transition: var(--transition);
+        }
+        .hero-media-wrapper:hover .hero-card-main { transform: rotate(0deg) scale(1.02) translate(-10px, -10px); }
+        .hero-media-wrapper:hover .hero-card-sub { transform: rotate(0deg) scale(1.04) translate(10px, 10px); }
+
+        /* --- CSS ENGINE: LIVE INTERACTIVE PLACES EXPLORER --- */
+        .interactive-showcase {
+            background: var(--white);
+        }
+        /* Hidden Input Architecture */
+        .dest-selector { display: none; }
+        
+        /* Beautiful Dynamic Tabs Navigation designed as cards */
+        .dest-tabs-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+        .tab-trigger {
+            background: var(--bg-light);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            border-radius: var(--radius-md);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            display: block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+        }
+        .tab-trigger img {
+            width: 4.5rem; height: 4.5rem;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 1rem auto;
+            border: 3px solid var(--white);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+        .tab-trigger h4 {
+            font-size: 1rem; font-weight: 700; color: var(--text-dark);
+        }
+        .tab-trigger p {
+            font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;
+        }
+        .tab-trigger:hover {
+            transform: translateY(-5px);
+            background: var(--white);
+            box-shadow: var(--shadow-premium);
+            border-color: var(--primary-light);
+        }
+
+        /* The Viewport Box containing places details panels */
+        .showcase-display-window {
+            position: relative;
+            min-height: 520px;
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: inset 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid rgba(37, 99, 235, 0.04);
+        }
+        .places-panel {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            opacity: 0;
+            transform: scale(0.96) translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+        }
+
+        /* Pure CSS Logic Connecting selection to Visibility */
+        #dest-swiss:checked ~ .dest-tabs-row label[for="dest-swiss"],
+        #dest-japan:checked ~ .dest-tabs-row label[for="dest-japan"],
+        #dest-bali:checked ~ .dest-tabs-row label[for="dest-bali"],
+        #dest-paris:checked ~ .dest-tabs-row label[for="dest-paris"],
+        #dest-dubai:checked ~ .dest-tabs-row label[for="dest-dubai"],
+        #dest-maldives:checked ~ .dest-tabs-row label[for="dest-maldives"] {
+            background: var(--white);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-premium);
+            transform: translateY(-4px);
+        }
+        #dest-swiss:checked ~ .dest-tabs-row label[for="dest-swiss"] img,
+        #dest-japan:checked ~ .dest-tabs-row label[for="dest-japan"] img,
+        #dest-bali:checked ~ .dest-tabs-row label[for="dest-bali"] img,
+        #dest-paris:checked ~ .dest-tabs-row label[for="dest-paris"] img,
+        #dest-dubai:checked ~ .dest-tabs-row label[for="dest-dubai"] img,
+        #dest-maldives:checked ~ .dest-tabs-row label[for="dest-maldives"] img {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        #dest-swiss:checked ~ .showcase-display-window #panel-swiss,
+        #dest-japan:checked ~ .showcase-display-window #panel-japan,
+        #dest-bali:checked ~ .showcase-display-window #panel-bali,
+        #dest-paris:checked ~ .showcase-display-window #panel-paris,
+        #dest-dubai:checked ~ .showcase-display-window #panel-dubai,
+        #dest-maldives:checked ~ .showcase-display-window #panel-maldives {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+            z-index: 5;
+        }
+
+        /* Content inside the revealed places layout */
+        .panel-info h3 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.03em; }
+        .panel-info .summary { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 2rem; }
+        
+        .sub-places-list { display: flex; flex-direction: column; gap: 1.25rem; }
+        .spot-card {
+            display: flex; gap: 1.25rem; align-items: center;
+            background: var(--white);
+            padding: 1rem; border-radius: var(--radius-sm);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: var(--transition);
+        }
+        .spot-card:hover { transform: translateX(8px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .spot-num {
+            font-size: 1.1rem; font-weight: 800; color: var(--primary);
+            background: rgba(37, 99, 235, 0.06);
+            width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center;
+            border-radius: 10px;
+        }
+        .spot-details h5 { font-size: 1rem; font-weight: 700; color: var(--text-dark); }
+        .spot-details p { font-size: 0.85rem; color: var(--text-muted); }
+
+        .panel-media { position: relative; border-radius: var(--radius-md); overflow: hidden; }
+        .panel-media img { width: 100%; height: 100%; object-fit: cover; }
+        .panel-media-tag {
+            position: absolute; bottom: 2rem; left: 2rem;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.75rem 1.5rem; border-radius: var(--radius-sm);
+            color: var(--white); font-weight: 600; font-size: 0.9rem;
+        }
+
+        /* --- WHY CHOOSE US --- */
+        .features-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+        }
+        .feature-card {
+            background: var(--white); padding: 3.5rem 2rem; border-radius: var(--radius-md);
+            transition: var(--transition); border: 1px solid rgba(0,0,0,0.01);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        .feature-icon {
+            width: 4rem; height: 4rem; background: rgba(37, 99, 235, 0.05); color: var(--primary);
+            font-size: 1.6rem; border-radius: 20px; display: flex; align-items: center; justify-content: center;
+            margin-bottom: 2rem; transition: var(--transition);
+        }
+        .feature-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
+        .feature-text { color: var(--text-muted); font-size: 0.95rem; }
+        
+        .feature-card:hover {
+            transform: translateY(-10px); background: var(--white); box-shadow: var(--shadow-premium);
+        }
+        .feature-card:hover .feature-icon {
+            background: var(--primary); color: var(--white); transform: rotateY(180deg);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+        .about-gallery { position: relative; height: 480px; }
+        .about-main-img {
+            width: 80%; height: 400px; object-fit: cover; border-radius: var(--radius-md); box-shadow: var(--shadow-premium);
+        }
+        .about-overlay-card {
+            position: absolute; bottom: 0; right: 0; width: 55%;
+            background: var(--white); padding: 2.5rem; border-radius: var(--radius-md);
+            box-shadow: var(--shadow-premium); border-left: 5px solid var(--primary);
+        }
+        .about-overlay-card h4 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .about-overlay-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* --- REVISIONED CONTACT SECTION & INDO-INFRASTRUCTURE --- */
+        .contact-layout {
+            display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4rem;
+            background: var(--white); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-premium); overflow: hidden;
+        }
+        .contact-info-panel {
+            background: linear-gradient(135deg, #0b1a3a, var(--text-dark));
+            color: var(--white); padding: 5rem 4rem;
+            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative; overflow: hidden;
+        }
+        .contact-info-panel::before {
+            content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px;
+            background: rgba(56, 189, 248, 0.1); border-radius: 50%; filter: blur(30px);
+        }
+        .info-title { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem; }
+        .info-desc { color: rgba(255,255,255,0.6); margin-bottom: 3rem; font-size: 1rem; }
+        
+        .info-details-list { display: flex; flex-direction: column; gap: 2rem; }
+        .info-item { display: flex; gap: 1.5rem; align-items: flex-start; }
+        .info-icon {
+            font-size: 1.2rem; color: var(--primary-light); background: rgba(255,255,255,0.06);
+            width: 3rem; height: 3rem; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .info-text h5 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.4); margin-bottom: 0.25rem; }
+        .info-text p { font-size: 1rem; font-weight: 500; color: rgba(255,255,255,0.9); }
+
+        .contact-form-panel { padding: 5rem 4rem; background: var(--bg-light); }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .full-width { grid-column: span 2; }
+        .form-group label { display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dark); }
+        .form-ctrl {
+            width: 100%; padding: 1.1rem 1.5rem; background: var(--white); border: 2px solid rgba(0,0,0,0.04);
+            border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem; transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+        }
+        .form-ctrl:focus {
+            outline: none; border-color: var(--primary); box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.1);
+        }
+        textarea.form-ctrl { min-height: 140px; resize: none; }
+
+        /* --- FOOTER --- */
+        .footer { background: var(--text-dark); color: var(--white); padding: 6rem 0 3rem 0; }
+        .footer-main { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 4rem; margin-bottom: 3rem; }
+        .footer-socials { display: flex; gap: 1.5rem; }
+        .social-link {
+            width: 3.5rem; height: 3.5rem; background: rgba(255,255,255,0.04); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: rgba(255,255,255,0.7);
+        }
+        .social-link:hover { background: var(--primary); color: var(--white); transform: translateY(-5px); }
+        .footer-meta { display: flex; justify-content: space-between; font-size: 0.9rem; color: rgba(255,255,255,0.4); }
+        .footer-legal { display: flex; gap: 2.5rem; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        @keyframes float-slow { from { transform: translate(0, 0); } to { transform: translate(-20px, 30px); } }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 1120px) {
+            .dest-tabs-row { grid-template-columns: repeat(3, 1fr); }
+            .showcase-display-window { min-height: 800px; }
+            .places-panel { grid-template-columns: 1fr; padding: 2.5rem; }
+            .panel-media { height: 300px; }
+            .hero-layout { grid-template-columns: 1fr; text-align: center; }
+            .hero-badge, .hero-desc { margin-left: auto; margin-right: auto; }
+            .hero-media-wrapper { display: none; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .contact-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-menu, .navbar .btn { display: none; }
+            .dest-tabs-row { grid-template-columns: repeat(2, 1fr); }
+            .section-title { font-size: 2.25rem; }
+            .hero-title { font-size: 3rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .contact-info-panel, .contact-form-panel { padding: 3rem 2rem; }
+            .footer-main, .footer-meta { flex-direction: column; text-align: center; gap: 2rem; }
+            .footer-legal { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY PREMIUM NAVBAR & CREATIVE LOGO -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo-wrap">
+                <div class="logo-icon-box">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <div>
+                    <h2 class="logo-text">Wander<span>Verse</span></h2>
+                    <span class="logo-tagline">Signature Curations</span>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active">Home</a></li>
+                <li><a href="#explore" class="nav-link">Destinations</a></li>
+                <li><a href="#why-us" class="nav-link">Why Us</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn btn-primary" style="padding: 0.7rem 1.75rem; font-size: 0.85rem;">Plan Secret Escape</a>
+        </div>
+    </nav>
+
+    <!-- EXTRAORDINARY HERO SECTION -->
+    <header class="hero">
+        <div class="container hero-layout">
+            <div>
+                <div class="hero-badge">
+                    <i class="fa-solid fa-bolt"></i> Elevate Your Exploration Standards
+                </div>
+                <h1 class="hero-title">WanderVerse:<br>Mapping <em>Uncharted</em> Realities</h1>
+                <p class="hero-desc">Bypassing standard itineraries to weave ultra-customized global adventures. We combine architectural marvels, secluded landscape hidden gems, and elite travel design into your personalized masterpiece.</p>
+                <div style="display: inline-flex; gap: 1.5rem;">
+                    <a href="#explore" class="btn btn-primary">Launch Interactive Explorer <i class="fa-solid fa-circle-play"></i></a>
+                </div>
+            </div>
+            <div class="hero-media-wrapper">
+                <div class="hero-blob"></div>
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Exotic Island" class="hero-card-main">
+                <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=500&q=80" alt="Mountain Trek" class="hero-card-sub">
+            </div>
+        </div>
+    </header>
+
+    <!-- PURE CSS INTERACTIVE PLACES EXPLORER -->
+    <section class="section interactive-showcase" id="explore">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Interactive Discovery Engine</span>
+                <h2 class="section-title">Tap a Destination to Reveal <span>Hidden Spots</span></h2>
+            </div>
+
+            <!-- CSS Engine Checkboxes (Hidden) -->
+            <input type="radio" name="dest-group" id="dest-swiss" class="dest-selector" checked>
+            <input type="radio" name="dest-group" id="dest-japan" class="dest-selector">
+            <input type="radio" name="dest-group" id="dest-bali" class="dest-selector">
+            <input type="radio" name="dest-group" id="dest-paris" class="dest-selector">
+            <input type="radio" name="dest-group" id="dest-dubai" class="dest-selector">
+            <input type="radio" name="dest-group" id="dest-maldives" class="dest-selector">
+
+            <!-- Tab Trigger Cards Rows -->
+            <div class="dest-tabs-row">
+                <label for="dest-swiss" class="tab-trigger">
+                    <img src="https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=150&q=80" alt="Swiss">
+                    <h4>Switzerland</h4>
+                    <p>Alpine Heights</p>
+                </label>
+                <label for="dest-japan" class="tab-trigger">
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=150&q=80" alt="Japan">
+                    <h4>Japan</h4>
+                    <p>Neon Heritage</p>
+                </label>
+                <label for="dest-bali" class="tab-trigger">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=150&q=80" alt="Bali">
+                    <h4>Bali</h4>
+                    <p>Mystical Oasis</p>
+                </label>
+                <label for="dest-paris" class="tab-trigger">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=150&q=80" alt="Paris">
+                    <h4>Paris</h4>
+                    <p>Classic Luxury</p>
+                </label>
+                <label for="dest-dubai" class="tab-trigger">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=150&q=80" alt="Dubai">
+                    <h4>Dubai</h4>
+                    <p>Future Oasis</p>
+                </label>
+                <label for="dest-maldives" class="tab-trigger">
+                    <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=150&q=80" alt="Maldives">
+                    <h4>Maldives</h4>
+                    <p>Azure Sanctuary</p>
+                </label>
+            </div>
+
+            <!-- Dynamic Window Box containing Sub-Places -->
+            <div class="showcase-display-window">
+                
+                <!-- Panel 1: Switzerland Details -->
+                <div class="places-panel" id="panel-swiss">
+                    <div class="panel-info">
+                        <h3>Switzerland Escape</h3>
+                        <p class="summary">Alpine tranquility engineered flawlessly with pristine luxury, custom winter cabins, and private glacier train access routes.</p>
+                        <div class="sub-places-list">
+                            <div class="spot-card">
+                                <div class="spot-num">01</div>
+                                <div class="spot-details">
+                                    <h5>Lauterbrunnen Valley</h5>
+                                    <p>The breathtaking valley of 72 cascading waterfalls tucked inside rock walls.</p>
+                                </div>
+                            </div>
+                            <div class="spot-card">
+                                <div class="spot-num">02</div>
+                                <div class="spot-details">
+                                    <h5>Zermatt Secret Trails</h5>
+                                    <p>Car-free luxury village paths sitting straight beneath the majestic Matterhorn.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-media">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="Swiss Peak">
+                        <div class="panel-media-tag"><i class="fa-solid fa-location-dot"></i> Central Alps Region</div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Japan Details -->
+                <div class="places-panel" id="panel-japan">
+                    <div class="panel-info">
+                        <h3>Japan Chronicles</h3>
+                        <p class="summary">Experience hyper-modern cyberpunk aesthetics flowing seamlessly into centuries-old spiritual traditions and secret culinary alleys.</p>
+                        <div class="sub-places-list">
+                            <div class="spot-card">
+                                <div class="spot-num">01</div>
+                                <div class="spot-details">
+                                    <h5>Fushimi Inari Hidden Shrines</h5>
+                                    <p>Secret bamboo paths branching off the main path of ten thousand iconic torii gates.</p>
+                                </div>
+                            </div>
+                            <div class="spot-card">
+                                <div class="spot-num">02</div>
+                                <div class="spot-details">
+                                    <h5>Shibuya Sky Lookout</h5>
+                                    <p>An glass floor deck viewing system overlooking the world's busiest neon intersection.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-media">
+                        <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=700&q=80" alt="Tokyo Lights">
+                        <div class="panel-media-tag"><i class="fa-solid fa-location-dot"></i> Tokyo & Kyoto</div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Bali Details -->
+                <div class="places-panel" id="panel-bali">
+                    <div class="panel-info">
+                        <h3>Bali Sanctuary</h3>
+                        <p class="summary">Rejuvenation hubs designed inside pristine jungle canopies, pristine ocean waves, and volcanic ridges.</p>
+                        <div class="sub-places-list">
+                            <div class="spot-card">
+                                <div class="spot-num">01</div>
+                                <div class="spot-details">
+                                    <h5>Tegallalang Terraces</h5>
+                                    <p>Terraced agricultural rice fields utilizing ancient Balinese communal water locks.</p>
+                                </div>
+                            </div>
+                            <div class="spot-card">
+                                <div class="spot-num">02</div>
+                                <div class="spot-details">
+                                    <h5>Uluwatu Cliff temple</h5>
+                                    <p>Precipitous sea-cliffs hosting historic amphitheaters for sunset fire dances.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-media">
+                        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80" alt="Bali Jungle">
+                        <div class="panel-media-tag"><i class="fa-solid fa-location-dot"></i> Ubud Coastal Enclave</div>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Paris Details -->
+                <div class="places-panel" id="panel-paris">
+                    <div class="panel-info">
+                        <h3>Parisian Luxe</h3>
+                        <p class="summary">Stately art architecture galleries, private culinary ateliers, and high fashion historic flagship properties.</p>
+                        <div class="sub-places-list">
+                            <div class="spot-card">
+                                <div class="spot-num">01</div>
+                                <div class="spot-details">
+                                    <h5>Montmartre Art District</h5>
+                                    <p>Winding cobblestone steps leading up to historic cafes where master artists painted.</p>
+                                </div>
+                            </div>
+                            <div class="spot-card">
+                                <div class="spot-num">02</div>
+                                <div class="spot-details">
+                                    <h5>Seine Private Cruise Access</h5>
+                                    <p>Nighttime yacht tours drifting directly below glittering architectural icons.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-media">
+                        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=700&q=80" alt="Paris Night">
+                        <div class="panel-media-tag"><i class="fa-solid fa-location-dot"></i> River Seine banks</div>
+                    </div>
+                </div>
+
+                <!-- Panel 5: Dubai Details -->
+                <div class="places-panel" id="panel-dubai">
+                    <div class="panel-info">
+                        <h3>Dubai Tomorrow</h3>
+                        <p class="summary">Engineering limits pushed skyward amidst sweeping golden desert backdrops and ultra luxury coastal islands.</p>
+                        <div class="sub-places-list">
+                            <div class="spot-card">
+                                <div class="spot-num">01</div>
+                                <div class="spot-details">
+                                    <h5>Burj Khalifa Sky Views</h5>
+                                    <p>Observation lounges situated on level 148 piercing through ocean fog clouds.</p>
+                                </div>
+                            </div>
+                            <div class="spot-card">
+                                <div class="spot-num">02</div>
+                                <div class="spot-details">
+                                    <h5>The Palm Archipelago</h5>
+                                    <p>Man-made structural islands hosting custom beach clubs and yacht bays.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-media">
+                        <img src="https://images.unsplash.com/photo-1582672013024-3af1013569db?auto=format&fit=crop&w=700&q=80" alt="Dubai Tower">
+                        <div class="panel-media-tag"><i class="fa-solid fa-location-dot"></i> Jumeirah Coastline</div>
+                    </div>
+                </div>
+
+                <!-- Panel 6: Maldives Details -->
+                <div class="places-panel" id="panel-maldives">
+                    <div class="panel-info">
+                        <h3>Maldives Paradise</h3>
+                        <p class="summary">Secluded modern overwater villas resting over vivid marine eco-habitats and bioluminescent shorelines.</p>
+                        <div class="sub-places-list">
+                            <div class="spot-card">
+                                <div class="spot-num">01</div>
+                                <div class="spot-details">
+                                    <h5>Baa Atoll Biosphere</h5>
+                                    <p>World-class protected waters hosting concentrated mantas and whale sharks.</p>
+                                </div>
+                            </div>
+                            <div class="spot-card">
+                                <div class="spot-num">02</div>
+                                <div class="spot-details">
+                                    <h5>Undersea Dining Chambers</h5>
+                                    <p>Glass restaurants sunken five meters below the Indian ocean current levels.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-media">
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=700&q=80" alt="Maldives Lagoon">
+                        <div class="panel-media-tag"><i class="fa-solid fa-location-dot"></i> Indian Ocean Atolls</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES LISTING -->
+    <section class="section" id="why-us" style="background-color: var(--bg-light);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Value Matrix</span>
+                <h2 class="section-title">Engineered to Provide <span>Flawless Expeditions</span></h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h3 class="feature-title">Tailored Plans</h3>
+                    <p class="feature-text">Dynamic customization matrix completely eliminating cookie-cutter tourist itineraries.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-globe"></i></div>
+                    <h3 class="feature-title">Global Outposts</h3>
+                    <p class="feature-text">Immediate luxury concierge integrations working inside 140 premium micro-destinations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-user-secret"></i></div>
+                    <h3 class="feature-title">Elite Curation</h3>
+                    <p class="feature-text">Exclusive entry vectors into invitation-only cultural landmarks and hidden sites.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3 class="feature-title">Value Engineering</h3>
+                    <p class="feature-text">Optimized expenditure scaling routes with zero hidden administrative booking markups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about" style="background-color: var(--white);">
+        <div class="container about-grid">
+            <div class="about-gallery">
+                <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=700&q=80" alt="Travelers road" class="about-main-img">
+                <div class="about-overlay-card">
+                    <h4>Building the Future of Exploration</h4>
+                    <p>WanderVerse shifts travel away from standard sightseeing frameworks, prioritizing tailored luxury expeditions mapped around human curiosity.</p>
+                </div>
+            </div>
+            <div>
+                <span class="section-tag">Startup Manifesto</span>
+                <h2 class="section-title">Beyond Standard Geography. <span>Beyond Limits.</span></h2>
+                <p style="color: var(--text-muted); margin: 2rem 0; font-size: 1.1rem;">We design immersive, high-end travel frameworks. By establishing elite local partnerships and utilizing smart layout architecture, our team coordinates journeys that feel extraordinary, safe, and truly unforgettable.</p>
+                <a href="#contact" class="btn btn-outline">Join Exclusive Members Circle</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVISED CONTACT SECTION WITH INDIAN CORPORATE DATA -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Corporate Desk</span>
+                <h2 class="section-title">Initiate Your <span>Bespoke Plan</span></h2>
+            </div>
+
+            <div class="contact-layout">
+                <!-- Info Left Panel with Real Indian Address & Contact -->
+                <div class="contact-info-panel">
+                    <div>
+                        <h3 class="info-title">HQ Infrastructure</h3>
+                        <p class="info-desc">Reach out directly via our physical headquarters or localized hotlines for corporate travel inquiries.</p>
+                        
+                        <div class="info-details-list">
+                            <div class="info-item">
+                                <div class="info-icon"><i class="fa-solid fa-building"></i></div>
+                                <div class="info-text">
+                                    <h5>India Corporate HQ</h5>
+                                    <p>Level 14, DLF Cyber City, Phase 3, Gurugram, Haryana - 122002</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                                <div class="info-text">
+                                    <h5>Concierge Number</h5>
+                                    <p>+91 124 496 8000</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                                <div class="info-text">
+                                    <h5>Official Inquiry Email</h5>
+                                    <p>concierge@wanderverse.in</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 2rem;">
+                        Operational hours: 09:00 AM - 07:00 PM IST (Mon - Sat)
+                    </div>
+                </div>
+
+                <!-- Form Right Panel -->
+                <div class="contact-form-panel">
+                    <form class="form-grid" action="#" method="POST" onsubmit="return false;">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" class="form-ctrl" placeholder="Arjun Mehta" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" class="form-ctrl" placeholder="arjun@mehta.com" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Target Venture Spot</label>
+                            <input type="text" class="form-ctrl" placeholder="e.g. Kyoto Temple Trails, Japan" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Custom Matrix Directives</label>
+                            <textarea class="form-ctrl" placeholder="Outline special preferences, dates, or villa constraints..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Transmit Exploration Request <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <a href="#" class="logo-wrap">
+                    <div class="logo-icon-box" style="box-shadow: none;">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <div>
+                        <h2 class="logo-text" style="color: var(--white);">Wander<span>Verse</span></h2>
+                        <span class="logo-tagline" style="color: rgba(255,255,255,0.4);">Signature Curations</span>
+                    </div>
+                </a>
+                <div class="footer-socials">
+                    <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-threads"></i></a>
+                </div>
+            </div>
+            <div class="footer-meta">
+                <p>&copy; 2026 WanderVerse Private Limited. Registered under Ministry of Corporate Affairs, India. All Rights Reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Security Matrix</a>
+                    <a href="#">Privacy Framework</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
